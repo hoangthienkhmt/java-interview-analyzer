@@ -30,6 +30,8 @@ import KnowledgeTab from "@/components/KnowledgeTab";
 import AlgoRoadmapTab from "@/components/AlgoRoadmapTab";
 import AlgoPracticeTab from "@/components/AlgoPracticeTab";
 import AlgoAcademyTab from "@/components/AlgoAcademyTab";
+import AlgoVisualizerTab from "@/components/AlgoVisualizerTab";
+import BugHuntTab from "@/components/BugHuntTab";
 
 const CHART_COLORS = [
   "#3b82f6", "#8b5cf6", "#06b6d4", "#10b981",
@@ -37,7 +39,16 @@ const CHART_COLORS = [
 ];
 
 type Level = "Junior" | "Mid" | "Senior";
-type TabType = "dashboard" | "roadmap" | "algo-academy" | "algo-roadmap" | "algo-practice" | "knowledge" | "jobs";
+type TabType =
+  | "dashboard"
+  | "roadmap"
+  | "algo-academy"
+  | "algo-visualizer"
+  | "algo-roadmap"
+  | "algo-practice"
+  | "bug-hunt"
+  | "knowledge"
+  | "jobs";
 type SourceType = "mock" | "apify";
 
 interface ApiResponse {
@@ -256,20 +267,34 @@ export default function Home() {
 
         {/* ── TABS ── */}
         <nav className="tabs-nav">
-          {(["dashboard", "roadmap", "algo-academy", "algo-roadmap", "algo-practice", "knowledge", "jobs"] as TabType[]).map((tab) => (
+          {(
+            [
+              "dashboard",
+              "algo-academy",
+              "algo-visualizer",
+              "algo-roadmap",
+              "algo-practice",
+              "bug-hunt",
+              "roadmap",
+              "knowledge",
+              "jobs",
+            ] as TabType[]
+          ).map((tab) => (
             <button
               key={tab}
               id={`tab-${tab}`}
               className={`tab-btn ${activeTab === tab ? "active" : ""}`}
               onClick={() => setActiveTab(tab)}
             >
-              {tab === "dashboard" && "📊 Dashboard Phân tích"}
-              {tab === "roadmap" && "🗺️ Roadmap Ôn tập"}
+              {tab === "dashboard" && "📊 Dashboard"}
               {tab === "algo-academy" && "🎓 Dạy Thuật toán & JCF"}
-              {tab === "algo-roadmap" && "🧭 Lộ trình Thuật toán"}
+              {tab === "algo-visualizer" && "🎬 Mô phỏng"}
+              {tab === "algo-roadmap" && "🧭 Lộ trình"}
               {tab === "algo-practice" && "💻 Luyện bài tập"}
-              {tab === "knowledge" && "📚 Kiến thức Java"}
-              {tab === "jobs" && "💼 Job Listings"}
+              {tab === "bug-hunt" && "🐛 Săn Bug"}
+              {tab === "roadmap" && "🗺️ Roadmap Java"}
+              {tab === "knowledge" && "📚 Kiến thức"}
+              {tab === "jobs" && "💼 Jobs"}
             </button>
           ))}
         </nav>
@@ -548,6 +573,16 @@ export default function Home() {
             TAB: ALGO ACADEMY (COLLECTIONS & ALGORITHMS COURSE)
         ══════════════════════════════════════════ */}
         {activeTab === "algo-academy" && <AlgoAcademyTab />}
+
+        {/* ══════════════════════════════════════════
+            TAB: STEP-BY-STEP VISUALIZER
+        ══════════════════════════════════════════ */}
+        {activeTab === "algo-visualizer" && <AlgoVisualizerTab />}
+
+        {/* ══════════════════════════════════════════
+            TAB: BUG HUNT SIMULATOR
+        ══════════════════════════════════════════ */}
+        {activeTab === "bug-hunt" && <BugHuntTab />}
 
         {/* ══════════════════════════════════════════
             TAB: ALGORITHM ROADMAP
