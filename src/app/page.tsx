@@ -29,6 +29,7 @@ import {
 import KnowledgeTab from "@/components/KnowledgeTab";
 import AlgoRoadmapTab from "@/components/AlgoRoadmapTab";
 import AlgoPracticeTab from "@/components/AlgoPracticeTab";
+import AlgoAcademyTab from "@/components/AlgoAcademyTab";
 
 const CHART_COLORS = [
   "#3b82f6", "#8b5cf6", "#06b6d4", "#10b981",
@@ -36,7 +37,7 @@ const CHART_COLORS = [
 ];
 
 type Level = "Junior" | "Mid" | "Senior";
-type TabType = "dashboard" | "roadmap" | "algo-roadmap" | "algo-practice" | "knowledge" | "jobs";
+type TabType = "dashboard" | "roadmap" | "algo-academy" | "algo-roadmap" | "algo-practice" | "knowledge" | "jobs";
 type SourceType = "mock" | "apify";
 
 interface ApiResponse {
@@ -255,7 +256,7 @@ export default function Home() {
 
         {/* ── TABS ── */}
         <nav className="tabs-nav">
-          {(["dashboard", "roadmap", "algo-roadmap", "algo-practice", "knowledge", "jobs"] as TabType[]).map((tab) => (
+          {(["dashboard", "roadmap", "algo-academy", "algo-roadmap", "algo-practice", "knowledge", "jobs"] as TabType[]).map((tab) => (
             <button
               key={tab}
               id={`tab-${tab}`}
@@ -264,6 +265,7 @@ export default function Home() {
             >
               {tab === "dashboard" && "📊 Dashboard Phân tích"}
               {tab === "roadmap" && "🗺️ Roadmap Ôn tập"}
+              {tab === "algo-academy" && "🎓 Dạy Thuật toán & JCF"}
               {tab === "algo-roadmap" && "🧭 Lộ trình Thuật toán"}
               {tab === "algo-practice" && "💻 Luyện bài tập"}
               {tab === "knowledge" && "📚 Kiến thức Java"}
@@ -541,6 +543,11 @@ export default function Home() {
             </div>
           </>
         )}
+
+        {/* ══════════════════════════════════════════
+            TAB: ALGO ACADEMY (COLLECTIONS & ALGORITHMS COURSE)
+        ══════════════════════════════════════════ */}
+        {activeTab === "algo-academy" && <AlgoAcademyTab />}
 
         {/* ══════════════════════════════════════════
             TAB: ALGORITHM ROADMAP
