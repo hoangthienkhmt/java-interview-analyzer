@@ -1,0 +1,9 @@
+# Chạy: docker compose up --build
+services:
+  web:
+    build: .
+    image: java-interview-analyzer:latest
+    container_name: java-interview-analyzer
+    ports:
+      - "8080:3000"   # <cổng máy bạn>:<cổng trong container> -> http://localhost:8080
+    restart: unless-stopped

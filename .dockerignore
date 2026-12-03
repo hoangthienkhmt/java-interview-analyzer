@@ -1,0 +1,12 @@
+# Không gửi những thứ này vào build context -> build nhanh hơn, image sạch hơn
+node_modules
+.next
+.git
+.gitignore
+npm-debug.log*
+Dockerfile
+.dockerignore
+docker-compose.yml
+README.md
+tsconfig.tsbuildinfo
+.env*.local
