@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 
 const BUG_HUNT_KEY = "java-bug-hunt-solved-v1";
 
-interface BugChallenge {
+export interface BugChallenge {
   id: string;
   number: number;
   title: string;
@@ -18,7 +18,7 @@ interface BugChallenge {
   fixedCode: string;
 }
 
-const BUG_CHALLENGES: BugChallenge[] = [
+export const BUG_CHALLENGES: BugChallenge[] = [
   {
     id: "bug-1",
     number: 1,

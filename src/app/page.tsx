@@ -32,6 +32,10 @@ import AlgoPracticeTab from "@/components/AlgoPracticeTab";
 import AlgoAcademyTab from "@/components/AlgoAcademyTab";
 import AlgoVisualizerTab from "@/components/AlgoVisualizerTab";
 import BugHuntTab from "@/components/BugHuntTab";
+import MockInterviewTab from "@/components/MockInterviewTab";
+import CvJdMatcherTab from "@/components/CvJdMatcherTab";
+import ProgressHubTab from "@/components/ProgressHubTab";
+import PricingTab from "@/components/PricingTab";
 
 const CHART_COLORS = [
   "#3b82f6", "#8b5cf6", "#06b6d4", "#10b981",
@@ -47,6 +51,10 @@ type TabType =
   | "algo-roadmap"
   | "algo-practice"
   | "bug-hunt"
+  | "mock-interview"
+  | "cv-matcher"
+  | "progress"
+  | "pricing"
   | "knowledge"
   | "jobs";
 type SourceType = "mock" | "apify";
@@ -275,9 +283,13 @@ export default function Home() {
               "algo-roadmap",
               "algo-practice",
               "bug-hunt",
+              "mock-interview",
+              "cv-matcher",
+              "progress",
               "roadmap",
               "knowledge",
               "jobs",
+              "pricing",
             ] as TabType[]
           ).map((tab) => (
             <button
@@ -292,6 +304,10 @@ export default function Home() {
               {tab === "algo-roadmap" && "🧭 Lộ trình"}
               {tab === "algo-practice" && "💻 Luyện bài tập"}
               {tab === "bug-hunt" && "🐛 Săn Bug"}
+              {tab === "mock-interview" && "🎙️ Phỏng vấn thử"}
+              {tab === "cv-matcher" && "📄 CV vs JD"}
+              {tab === "progress" && "📈 Tiến độ"}
+              {tab === "pricing" && "💎 Pro"}
               {tab === "roadmap" && "🗺️ Roadmap Java"}
               {tab === "knowledge" && "📚 Kiến thức"}
               {tab === "jobs" && "💼 Jobs"}
@@ -583,6 +599,29 @@ export default function Home() {
             TAB: BUG HUNT SIMULATOR
         ══════════════════════════════════════════ */}
         {activeTab === "bug-hunt" && <BugHuntTab />}
+
+        {activeTab === "mock-interview" && (
+          <MockInterviewTab
+            onOpenKnowledgeTopic={handleOpenKnowledgeTopic}
+            onGoPricing={() => setActiveTab("pricing")}
+          />
+        )}
+
+        {activeTab === "cv-matcher" && (
+          <CvJdMatcherTab
+            onOpenKnowledgeTopic={handleOpenKnowledgeTopic}
+            onGoPricing={() => setActiveTab("pricing")}
+          />
+        )}
+
+        {activeTab === "progress" && (
+          <ProgressHubTab
+            onNavigate={(t) => setActiveTab(t as TabType)}
+            onGoPricing={() => setActiveTab("pricing")}
+          />
+        )}
+
+        {activeTab === "pricing" && <PricingTab />}
 
         {/* ══════════════════════════════════════════
             TAB: ALGORITHM ROADMAP
