@@ -36,6 +36,10 @@ import MockInterviewTab from "@/components/MockInterviewTab";
 import CvJdMatcherTab from "@/components/CvJdMatcherTab";
 import ProgressHubTab from "@/components/ProgressHubTab";
 import PricingTab from "@/components/PricingTab";
+import TransactionalTab from "@/components/TransactionalTab";
+import BatchJobTab from "@/components/BatchJobTab";
+import ExceptionTab from "@/components/ExceptionTab";
+import MemoryTab from "@/components/MemoryTab";
 
 const CHART_COLORS = [
   "#3b82f6", "#8b5cf6", "#06b6d4", "#10b981",
@@ -51,6 +55,10 @@ type TabType =
   | "algo-roadmap"
   | "algo-practice"
   | "bug-hunt"
+  | "transactional"
+  | "batch-job"
+  | "exceptions"
+  | "java-memory"
   | "mock-interview"
   | "cv-matcher"
   | "progress"
@@ -283,7 +291,10 @@ export default function Home() {
               "algo-roadmap",
               "algo-practice",
               "bug-hunt",
-              "mock-interview",
+              "transactional",
+              "batch-job",
+              "exceptions",
+              "java-memory",              "mock-interview",
               "cv-matcher",
               "progress",
               "roadmap",
@@ -304,6 +315,10 @@ export default function Home() {
               {tab === "algo-roadmap" && "🧭 Lộ trình"}
               {tab === "algo-practice" && "💻 Luyện bài tập"}
               {tab === "bug-hunt" && "🐛 Săn Bug"}
+              {tab === "transactional" && "🔐 @Transactional"}
+              {tab === "batch-job" && "⚙️ Batch Job"}
+              {tab === "exceptions" && "🚨 Exception"}
+              {tab === "java-memory" && "🧠 Bộ nhớ Java"}
               {tab === "mock-interview" && "🎙️ Phỏng vấn thử"}
               {tab === "cv-matcher" && "📄 CV vs JD"}
               {tab === "progress" && "📈 Tiến độ"}
@@ -599,6 +614,28 @@ export default function Home() {
             TAB: BUG HUNT SIMULATOR
         ══════════════════════════════════════════ */}
         {activeTab === "bug-hunt" && <BugHuntTab />}
+
+        {activeTab === "transactional" && (
+          <TransactionalTab
+            onOpenDeepDiveQnA={() =>
+              handleOpenKnowledgeTopic("spring-transactional")
+            }
+          />
+        )}
+
+        {activeTab === "batch-job" && <BatchJobTab />}
+
+        {activeTab === "java-memory" && (
+          <MemoryTab
+            onOpenDeepDiveQnA={() => handleOpenKnowledgeTopic("java-memory")}
+          />
+        )}
+
+        {activeTab === "exceptions" && (
+          <ExceptionTab
+            onOpenDeepDiveQnA={() => handleOpenKnowledgeTopic("java-exceptions")}
+          />
+        )}
 
         {activeTab === "mock-interview" && (
           <MockInterviewTab

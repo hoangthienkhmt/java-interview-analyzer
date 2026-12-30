@@ -25,6 +25,14 @@ import {
   DS_STACK_QUEUE_TOPIC,
   DS_HASHMAP_SEGMENT_TOPIC,
 } from "./knowledgeDS3";
+import { SPRING_TRANSACTIONAL_TOPIC } from "./knowledgeTransactional";
+import { JAVA_EXCEPTION_TOPIC } from "./knowledgeException";
+import { JAVA_MEMORY_TOPIC } from "./knowledgeMemory";
+import {
+  JAVA_MODERN_TOPIC,
+  SPRING_SECURITY_TOPIC,
+  JVM_TUNING_TOPIC,
+} from "./knowledgeJavaModern";
 
 export interface QnA {
   id: string;
@@ -1125,6 +1133,12 @@ export const KNOWLEDGE_BASE: KnowledgeTopic[] = [
     qnas: [...t.qnas, ...(EXTRA_BY_TOPIC[t.id] ?? [])],
   })),
   ...NEW_TOPICS,
+  JAVA_MODERN_TOPIC,
+  SPRING_TRANSACTIONAL_TOPIC,
+  JAVA_EXCEPTION_TOPIC,
+  JAVA_MEMORY_TOPIC,
+  SPRING_SECURITY_TOPIC,
+  JVM_TUNING_TOPIC,
   ALGO_FUNDAMENTALS_TOPIC,
   ALGO_ADVANCED_TOPIC,
   ALGO_EXPERT_TOPIC,

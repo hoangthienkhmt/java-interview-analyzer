@@ -259,8 +259,8 @@ export default function KnowledgeTab({
           <span className="kb-stat-label">Nguồn chính</span>
         </div>
         <div className="kb-stat">
-          <span className="kb-stat-value">Java 17</span>
-          <span className="kb-stat-label">Phiên bản</span>
+          <span className="kb-stat-value">Java 17 / 21</span>
+          <span className="kb-stat-label">Phiên bản LTS</span>
         </div>
       </div>
 
